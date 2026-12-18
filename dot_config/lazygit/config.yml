@@ -1,0 +1,4 @@
+git:
+  diffRenderers:
+    - command: difft --color=always --syntax-highlight=off
+      type: extDiff

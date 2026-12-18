@@ -1,0 +1,12 @@
+# [external]
+# cgi-dir = ["/usr/lib/chawan/cgi-bin/"]
+
+[buffer]
+images = true
+cookie = true
+autofocus = true
+# scripting = true
+
+[page]
+'SPC r' = "pager.externFilterSource('rdrview -H -u \"$CHA_URL\"')"
+'SPC f' = "pager.externFilterSource('fmt')"

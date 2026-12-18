@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+# Keep percent-encoded text below a typical 8 KiB HTTP request-line limit.
+BLOCK_BYTES = 2200
+HTML_START = re.compile(
+    r"^\s*(<!doctype\s+html|<!--|<\?xml|"
+    r"<(?:html|head|body|meta|style|table|div|p|span|h[1-6]|ul|ol|"
+    r"blockquote|a|br|hr|center|font)(?=[\s/>]))",
+    re.IGNORECASE,
+)
+
+
+def translation_blocks(body):
+    start = 0
+    while len(body) - start > BLOCK_BYTES:
+        window = body[start : start + BLOCK_BYTES]
+        for separator in (b"\n\n", b"\n", b" "):
+            position = window.rfind(separator, BLOCK_BYTES // 2)
+            if position != -1:
+                end = start + position + len(separator)
+                break
+        else:
+            # Move back to a UTF-8 code point boundary.
+            end = start + BLOCK_BYTES
+            while body[end] & 0xC0 == 0x80:
+                end -= 1
+        yield body[start:end].decode("utf-8")
+        start = end
+    if start < len(body):
+        yield body[start:].decode("utf-8")
+
+
+def main():
+    # aerc's :pipe -p supplies decoded content without MIME headers.
+    body = sys.stdin.buffer.read().decode("utf-8-sig", errors="replace")
+    if HTML_START.match(body):
+        renderer = Path(__file__).with_name("filters") / "html-cha"
+        rendered = subprocess.run(
+            [
+                renderer, "-C", "/dev/null",
+                "-o", "network.allow-http-from-file=false",
+                "-o", "buffer.images=false",
+                "-o", "buffer.history=false",
+                "-o", "buffer.cookie=false",
+                "-o", "display.columns=1000",
+            ],
+            input=body.encode("utf-8"),
+            stdout=subprocess.PIPE,
+        )
+        if rendered.returncode:
+            return rendered.returncode
+        body = rendered.stdout.decode("utf-8", errors="replace")
+
+    if not body.strip():
+        return 0
+
+    blocks = list(translation_blocks(body.replace("\0", "\ufffd").encode("utf-8")))
+    status = 0
+    for label, target in (("Chinese", "zh"), ("English", "en")):
+        print(f"--- {label} ---\n", flush=True)
+        for block in blocks:
+            # Translate Shell treats URL-prefixed arguments as file or web-page requests.
+            if block.startswith(("file://", "http://", "https://")):
+                block = " " + block
+            result = subprocess.run(
+                [
+                    "trans", "-brief", "-no-ansi", "-no-autocorrect",
+                    "-target", target, "--", block,
+                ]
+            )
+            status = result.returncode or status
+        print()
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

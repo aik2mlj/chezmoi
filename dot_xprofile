@@ -1,0 +1,35 @@
+# make CapsLock behave like Ctrl:
+# setxkbmap -option ctrl:nocaps
+
+# make short-pressed Ctrl behave like Escape:
+# xcape -e 'Control_L=Escape'
+
+# start xbanish
+xbanish &
+
+# start clash
+# clash > /dev/null &
+# clash -f .config/clash/96ac255d-ac10-4b6b-bf3c-d3758a09d177 > /dev/null &
+
+# start xbindkeys
+# xbindkeys &
+
+# start fusuma
+# fusuma > /dev/null &
+
+# latte shit
+# killall latte-dock &
+# latte-dock &
+
+# timidity
+timidity -iA &
+
+# fcitx5 variables
+export XMODIFIERS=@im=fcitx
+export GLFW_IM_MODULE=ibus
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export SDL_IM_MODULE=fcitx
+
+# firefox
+export MOZ_USE_XINPUT2=1

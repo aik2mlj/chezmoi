@@ -1,0 +1,41 @@
+[user]
+    name = Lejun Min
+    email = code@lejun.site
+
+[merge]
+    conflictstyle = diff3
+
+[merge "mergiraf"]
+    name = mergiraf
+    driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
+
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+
+; [https]
+;     proxy = http://127.0.0.1:7897
+; [http]
+;     proxy = http://127.0.0.1:7897
+;
+; [include]
+;     path = ~/.config/delta/themes.gitconfig
+;
+; [core]
+;     pager = delta
+;
+; [interactive]
+;     diffFilter = delta --color-only
+;
+; [delta]
+;     features = arctic-fox
+;     side-by-side = false
+;     syntax-theme = Kanagawa
+;     ; line-numbers = false
+;     navigate = true    # use n and N to move between diff sections
+;     light = false      # set to true if you're in a terminal w/ a light background color (e.g. the default macOS terminal)
+;
+; [diff]
+;     colorMoved = default

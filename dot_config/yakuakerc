@@ -1,0 +1,19 @@
+[Appearance]
+BackgroundColorOpacity=70
+Blur=true
+Skin=monochrome
+SkinInstalledWithKns=true
+Translucency=true
+
+[Desktop Entry]
+DefaultProfile=Dark.profile
+
+[Dialogs]
+FirstRun=false
+
+[Notification Messages]
+hinding_title_bar=false
+
+[Window]
+ShowSystrayIcon=false
+ShowTitleBar=false

@@ -1,0 +1,6 @@
+# set lat & lng for manual location (e.g. `lat: 51.5` / `lng: -0.1`),
+# or change `usegeoclue` to true for automatic location
+# either would trigger auto theme switch when sunrise & sunset
+usegeoclue: false
+dbusserver: true
+portal: true
