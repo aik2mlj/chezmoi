@@ -113,7 +113,6 @@ glow
 gnome-bluetooth-3.0
 gnome-firmware
 gnome-font-viewer
-google-cloud-cli
 grep
 groff
 gvfs-smb
@@ -204,7 +203,6 @@ noto-fonts-emoji
 npm
 nss-mdns
 ntfs-3g
-nushell
 obs-studio
 obsidian
 ocrmypdf
@@ -313,9 +311,6 @@ texlive-latex
 texlive-latexextra
 texlive-latexrecommended
 texlive-pictures
-thunderbird
-thunderbird-dark-reader
-thunderbird-ublock-origin
 timew
 traceroute
 translate-shell
