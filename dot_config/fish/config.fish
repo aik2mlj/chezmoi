@@ -1,13 +1,9 @@
 # add some paths
-set -gx PATH "$HOME/.local/bin" $PATH
-set -gx PATH "$HOME/.cargo/bin" $PATH
-set -gx PATH "$HOME/.npm-global/bin" $PATH
-set -gx PATH /opt/cuda/bin $PATH
-set -gx GEM_HOME "$HOME/.local/share/gem/ruby/3.0.0/bin"
-set -gx PATH $GEM_HOME $PATH
+# fish_add_path skips entries already present, so nested shells don't duplicate PATH.
+# Arguments are prepended in order: the first one has the highest priority.
+set -gx GEM_HOME "$HOME/.local/share/gem/ruby/3.0.0"
 set -gx BUN_INSTALL "$HOME/.bun"
-set -gx PATH $BUN_INSTALL/bin $PATH
-set -gx PATH "$HOME/Scripts" $PATH
+fish_add_path -g ~/Scripts $BUN_INSTALL/bin $GEM_HOME/bin /opt/cuda/bin ~/.npm-global/bin ~/.cargo/bin ~/.local/bin
 
 # set the default pager to neovim
 set -gx MANPAGER "nvim +Man!"
@@ -15,13 +11,6 @@ set -gx MANPAGER "nvim +Man!"
 # set the default editor to neovim
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-
-# ctrl-f to search for files using fzf.fish
-# ctrl-r to search for command history using fzf.fish
-fzf_configure_bindings --directory=\cf
-
-# ctrl-o to open yazi and change the current working directory when exiting yazi (see https://yazi-rs.github.io/docs/quick-start#shell-wrapper)
-bind \co "yazi-cd; commandline -f repaint"
 
 # use eza instead of ls
 alias ls="eza -b --group-directories-first --icons=auto"
@@ -41,7 +30,7 @@ alias egrep='egrep --color=auto'
 alias hw='hwinfo --short' # Hardware Info
 alias jctl="journalctl -p 3 -xb"
 # safe rm with logging
-alias rm="/bin/rm -v > ~/.rm.log"
+alias rm="/bin/rm -v >> ~/.rm.log"
 
 # let's use fish abbreviation cuz it's more transparent in command history
 
@@ -66,8 +55,20 @@ abbr gl "git log --graph --full-history --all --color --pretty=tformat:\"%x1b[31
 abbr history history --show-time='%F %T '
 # chezmoi
 abbr cz chezmoi
+# mem top 10
+abbr psmem10 "ps auxf | sort -nr -k 4 | head -10"
 
 if status is-interactive
+    # ctrl-f to search for files using fzf.fish
+    # ctrl-r to search for command history using fzf.fish
+    fzf_configure_bindings --directory=\cf
+
+    # ctrl-o to open yazi and change the current working directory when exiting yazi (see https://yazi-rs.github.io/docs/quick-start#shell-wrapper)
+    bind \co "yazi-cd; commandline -f repaint"
+
+    # color scheme (after fish 4.3)
+    fish_config theme choose tomorrow
+
     # initialize starship prompt
     if type -q starship
         source (starship init fish --print-full-init | psub)
@@ -117,16 +118,18 @@ end
 # uncomment the next line to set proxy for terminal
 # set_proxy
 
-# Cleanup orphaned packages
-alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
-# Recent installed packages
-alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
+# deepssek
+test -f ~/.deepseek_api_key; and set -gx DEEPSEEK_API_KEY (cat ~/.deepseek_api_key)
 
-# bind \co "set old_tty (stty -g); stty sane; lfcd; stty $old_tty; commandline -f repaint"
-# bind \co ranger-cd
-abbr ra ranger-cd
+# pacman helpers
+# cleanup orphaned packages
+abbr cleanup 'sudo pacman -Rns (pacman -Qtdq)'
+# recent installed packages
+abbr rip "expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
+# remove pacman lock
+abbr fixpacman sudo rm /var/lib/pacman/db.lck
+# list big packages
+abbr big "expac -H M '%m\t%n' | sort -h | nl"
+
 abbr cal calcurse
 abbr fs "fluidsynth --quiet /usr/share/sounds/sf2/GeneralUser\ GS\ v1.471.sf2"
-
-# color scheme (after fish 4.3)
-fish_config theme choose tomorrow
