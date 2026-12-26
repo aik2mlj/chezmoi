@@ -3,9 +3,5 @@ update_info=kxkb.upd:remove-empty-lists,kxkb.upd:add-back-resetoptions,kxkb_vari
 
 [Layout]
 DisplayNames=
-LayoutList=us
 Options=compose:rctrl
 ResetOldOptions=true
-Use=true
-VariantList=altgr-intl
-
