@@ -9,7 +9,8 @@ wrap = "yes"
 prepend_rules = [
     { mime = "audio/*", use = ["play_audio", "open"] },
     { url = "*.csv", use = ["edit", "mcat", "open"] },
-    { url = "*.{md,docx,xls,xlsx,xlsm,xlsb,xla,xlam,odt,odp,pptx,ods}", use = ["mcat", "mcat_edit", "open"] },
+    { url = "*.md", use = ["mcat", "edit", "open"] },
+    { url = "*.{docx,xls,xlsx,xlsm,xlsb,xla,xlam,odt,odp,pptx,ods}", use = ["mcat", "mcat_edit", "open"] },
     { url = "*.doc", use = ["antiword", "open"] },
     { url = "*.html", use = ["edit", "open"] },
     { url = "*.ipynb", use = ["open"] },
