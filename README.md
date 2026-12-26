@@ -8,7 +8,7 @@ This is my [Garuda Linux](https://garudalinux.org/) desktop setup using [KDE Pla
 
 I don't recommend using this repository directly, as my dotfiles are tailored to my personal setup and may not work for you. Instead, you should build your own dotfiles from scratch, while perhaps taking this repository as a reference.
 
-But only if you really want to build your dotfiles on top of this, fork this repo first to your own GitHub account, then run:
+If you want to try the setup and build your dotfiles on top of it, fork this repo first to your own GitHub account, then run:
 
 ```bash
 # init chezmoi with your forked repo:
@@ -21,27 +21,6 @@ chezmoi apply
 ## Usage
 
 See the [chezmoi documentation](https://www.chezmoi.io/) for more information on how to use it.
-
-## Font and Input Method
-
-See my font configuration in [`~/.config/fontconfig/fonts.conf`](dot_config/fontconfig/fonts.conf). I also like to set font to `Bookerly` in KDE Plasma system settings. Several fonts to install:
-
-```bash
-paru -S --needed ttf-lxgw-bright ttf-lxgw-wenkai noto-fonts-cjk noto-fonts ttf-cascadia-code-nerd amazon-fonts
-```
-
-I use [fcitx5](https://wiki.archlinux.org/title/Fcitx5) + [rime](https://wiki.archlinux.org/title/Rime) as my input method framework. I pick [rime-ice](https://github.com/iDvel/rime-ice) for Chinese input configuration, with [flypy](https://flypy.cc/) as my double pinyin scheme. Check the configuration in [`~/.local/share/fcitx5/rime`](dot_local/share/private_fcitx5/private_rime).
-
-```bash
-# fcitx5 + rime
-paru -S --needed fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-rime
-# rime-ice: this includes all supported input schemes
-paru -S --needed rime-ice-git
-# or better, install just a specific input scheme like flypy
-# paru -S --needed rime-ice-double-pinyin-flypy-git
-```
-
-Necessary environment variables have been set in [`~/.config/environment.d/fcitx5.conf`](dot_config/environment.d/fcitx5.conf). Additional steps may include [this integration](https://wiki.archlinux.org/title/Fcitx5#KDE_Plasma).
 
 ## Terminal Utils
 
@@ -117,3 +96,24 @@ My preferred **GUI** softwares:
 
 - [Caps Lock Enhancement](dot_config/udevmon/): Turn CAPSLOCK into CTRL when key-chording and ESC when pressed alone. Very handy for vim users. I use [keyd](https://github.com/rvaiya/keyd), a great keyboard remapping daemon for this. Run [~/.config/keyd/install.sh](dot_config/keyd/executable_install.sh) to set it up.
   - Alternative: [interception-tools](https://gitlab.com/interception/linux/tools) is another util for altering input events. Run [`~/.config/udevmon/install.sh`](dot_config/udevmon/executable_install.sh) to enable the Caps Lock enhancement with it. Do not enable both.
+
+## Font and Input Method
+
+See my font configuration in [`~/.config/fontconfig/fonts.conf`](dot_config/fontconfig/fonts.conf). I also like to set font to `Bookerly` in KDE Plasma system settings. Several fonts to install:
+
+```bash
+paru -S --needed ttf-lxgw-bright ttf-lxgw-wenkai noto-fonts-cjk noto-fonts ttf-cascadia-code-nerd amazon-fonts
+```
+
+I use [fcitx5](https://wiki.archlinux.org/title/Fcitx5) + [rime](https://wiki.archlinux.org/title/Rime) as my input method framework. I pick [rime-ice](https://github.com/iDvel/rime-ice) for Chinese input configuration, with [flypy](https://flypy.cc/) as my double pinyin scheme. Check the configuration in [`~/.local/share/fcitx5/rime`](dot_local/share/private_fcitx5/private_rime).
+
+```bash
+# fcitx5 + rime
+paru -S --needed fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-rime
+# rime-ice: this includes all supported input schemes
+paru -S --needed rime-ice-git
+# or better, install just a specific input scheme like flypy
+# paru -S --needed rime-ice-double-pinyin-flypy-git
+```
+
+Necessary environment variables have been set in [`~/.config/environment.d/fcitx5.conf`](dot_config/environment.d/fcitx5.conf). Additional steps may include [this integration](https://wiki.archlinux.org/title/Fcitx5#KDE_Plasma).
