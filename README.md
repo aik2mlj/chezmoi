@@ -94,8 +94,8 @@ My preferred **GUI** softwares:
 
 - [Darkman](https://wiki.archlinux.org/title/Dark_mode_switching#Tools): Auto switch light/dark mode based on time and your location, with customizable scripts for many softwares. See my list of configured softwares for [light](dot_config/darkman/light-mode.d)/[dark](dot_config/darkman/dark-mode.d) schemes. Manual toggle keybinding is mapped to `Meta+Shift+D` in [KDE Plasma shortcuts](dot_config/private_kglobalshortcutsrc). Run [`~/.config/darkman/install.sh`](dot_config/darkman/executable_install.sh) to set it up.
 
-- [Caps Lock Enhancement](dot_config/udevmon/): Turn CAPSLOCK into CTRL when key-chording and ESC when pressed alone. Very handy for vim users. I use [keyd](https://github.com/rvaiya/keyd), a great keyboard remapping daemon for this. Run [~/.config/keyd/install.sh](dot_config/keyd/executable_install.sh) to set it up.
-  - Alternative: [interception-tools](https://gitlab.com/interception/linux/tools) is another util for altering input events. Run [`~/.config/udevmon/install.sh`](dot_config/udevmon/executable_install.sh) to enable the Caps Lock enhancement with it. Do not enable both.
+- [Caps Lock Enhancement](dot_config/udevmon/): Turn CAPSLOCK into CTRL when key-chording and ESC when pressed alone. Very handy for vim users. I use [interception-tools](https://gitlab.com/interception/linux/tools), a great keyboard remapping daemon for this. Run [`~/.config/udevmon/install.sh`](dot_config/udevmon/executable_install.sh) to enable the Caps Lock enhancement with it.
+  - Alternative: [keyd](https://github.com/rvaiya/keyd) is another util for altering input events. Run [~/.config/keyd/install.sh](dot_config/keyd/executable_install.sh) to set it up. Do not enable both.
 
 ## Font and Input Method
 
