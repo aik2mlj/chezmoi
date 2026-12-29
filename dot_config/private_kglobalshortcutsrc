@@ -16,10 +16,6 @@ Switch to Last-Used Keyboard Layout=Meta+Alt+L,Meta+Alt+L,Switch to Last-Used Ke
 Switch to Next Keyboard Layout=Ctrl+Alt+K,Meta+Alt+K,Switch to Next Keyboard Layout
 _k_friendly_name=Keyboard Layout Switcher
 
-[kaccess]
-Toggle Screen Reader On and Off=Meta+Alt+S,Meta+Alt+S,Toggle Screen Reader On and Off
-_k_friendly_name=Accessibility
-
 [kmix]
 _k_friendly_name=Audio Volume
 decrease_microphone_volume=Microphone Volume Down,Microphone Volume Down,Decrease Microphone Volume
@@ -225,33 +221,33 @@ view_zoom_in=none,Meta++\tMeta+=,Zoom In
 view_zoom_out=none,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
-Cycle Overview Opposite=Cycle Overview
+Cycle Overview=Cycle Overview Opposite
 Increase Opacity=Decrease Opacity
-MoveZoomRight=MoveZoomLeft
+MoveZoomLeft=MoveZoomRight
 MoveZoomUp=MoveZoomDown
-Switch One Desktop Down=Switch One Desktop Up
+Switch One Desktop Up=Switch One Desktop Down
 Switch One Desktop to the Left=Switch One Desktop to the Right
-Switch Window Down=Switch Window Up
-Switch Window Left=Switch Window Right
+Switch Window Right=Switch Window Left
+Switch Window Up=Switch Window Down
+Switch to Next Desktop=Switch to Previous Desktop
 Switch to Next Screen=Switch to Previous Screen
-Switch to Previous Desktop=Switch to Next Desktop
 Switch to Screen Below=Switch to Screen Above
-Switch to Screen to the Left=Switch to Screen to the Right
+Switch to Screen to the Right=Switch to Screen to the Left
 Walk Through Windows (Reverse)=Walk Through Windows
 Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
 Walk Through Windows of Current Application=Walk Through Windows of Current Application (Reverse)
 Walk Through Windows of Current Application Alternative=Walk Through Windows of Current Application Alternative (Reverse)
-Window Grow Horizontal=Window Shrink Horizontal
 Window Grow Vertical=Window Shrink Vertical
-Window Lower=Window Raise
-Window One Desktop Up=Window One Desktop Down
-Window One Desktop to the Left=Window One Desktop to the Right
+Window One Desktop Down=Window One Desktop Up
+Window One Desktop to the Right=Window One Desktop to the Left
 Window One Screen Up=Window One Screen Down
-Window One Screen to the Left=Window One Screen to the Right
+Window One Screen to the Right=Window One Screen to the Left
+Window Pack Down=Window Pack Up
 Window Pack Left=Window Pack Right
-Window Pack Up=Window Pack Down
-Window to Next Desktop=Window to Previous Desktop
-Window to Previous Screen=Window to Next Screen
+Window Raise=Window Lower
+Window Shrink Horizontal=Window Grow Horizontal
+Window to Next Screen=Window to Previous Screen
+Window to Previous Desktop=Window to Next Desktop
 view_zoom_in=view_zoom_out
 
 [mediacontrol]
@@ -361,6 +357,9 @@ _launch=Meta+Return
 [services][net.local.cycle-audio-sink.sh.desktop]
 _launch=Meta+Ctrl+Tab
 
+[services][net.local.kitten.desktop]
+_launch=F12
+
 [services][obsidian.desktop]
 _launch=Meta+N
 
@@ -389,4 +388,4 @@ _k_friendly_name=Wacom Tablet
 
 [yakuake]
 _k_friendly_name=Yakuake
-toggle-window-state=F12,F12,Open/Retract Yakuake
+toggle-window-state=none,F12,Open/Retract Yakuake
