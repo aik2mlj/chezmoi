@@ -1,0 +1,7 @@
+[Desktop Entry]
+Exec=kitten quick-access-terminal
+Name=kitty drop-down terminal
+NoDisplay=true
+StartupNotify=false
+Type=Application
+X-KDE-GlobalAccel-CommandShortcut=true
